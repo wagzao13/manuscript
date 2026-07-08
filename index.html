@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Manuscript Universe</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#02040a;color:white;font-family:Arial}
+#c{position:fixed;inset:0}
+#tip{position:absolute;top:20px;left:20px;opacity:.8}
+#label{position:absolute;display:none;padding:6px 10px;background:rgba(0,0,0,.6);border:1px solid #666;border-radius:8px}
+</style></head>
+<body>
+<canvas id="c"></canvas>
+<div id="tip">✨ Click a star to open its manuscript.</div>
+<div id="label"></div>
+<script>
+const stars=[
+{x:0.05,y:0.48,name:"",file:"posts/33.txt"},
+{x:0.17,y:0.48,name:"",file:"posts/34.txt"},
+{x:0.29,y:0.48,name:"",file:"posts/35.txt"},
+{x:0.41,y:0.48,name:"",file:"posts/36.txt"},
+{x:0.53,y:0.48,name:"2026.07.08",file:"posts/37.txt"},
+{x:0.65,y:0.48,name:"2026.07.07",file:"posts/38.txt"},
+{x:0.77,y:0.48,name:"2026.07.06",file:"posts/39.txt"},
+{x:0.89,y:0.48,name:"2026.07.05",file:"posts/40.txt"},
+
+{x:0.05,y:0.60,name:"2026.07.04",file:"posts/4.txt"},
+{x:0.17,y:0.60,name:"2026.07.03",file:"posts/1.txt"},
+{x:0.29,y:0.60,name:"2026.07.02",file:"posts/2.txt"},
+{x:0.41,y:0.60,name:"2026.07.01",file:"posts/3.txt"},
+{x:0.53,y:0.60,name:"2026.06.21",file:"posts/9.txt"},
+{x:0.65,y:0.60,name:"2026.06.19",file:"posts/5.txt"},
+{x:0.77,y:0.60,name:"2026.06.11",file:"posts/6.txt"},
+{x:0.89,y:0.60,name:"2026.05.30",file:"posts/7.txt"},
+
+{x:0.05,y:0.72,name:"2026.05.20",file:"posts/10.txt"},
+{x:0.17,y:0.72,name:"2026.04.24",file:"posts/8.txt"},
+{x:0.29,y:0.72,name:"2026.04.20",file:"posts/11.txt"},
+{x:0.41,y:0.72,name:"2026.04.11",file:"posts/12.txt"},
+{x:0.53,y:0.72,name:"2026.04.05",file:"posts/13.txt"},
+{x:0.65,y:0.72,name:"2026.03.31",file:"posts/14.txt"},
+{x:0.77,y:0.72,name:"2026.03.30",file:"posts/15.txt"},
+{x:0.89,y:0.72,name:"2026.03.17",file:"posts/16.txt"},
+
+{x:0.05,y:0.84,name:"",file:"posts/17.txt"},
+{x:0.17,y:0.84,name:"",file:"posts/18.txt"},
+{x:0.29,y:0.84,name:"",file:"posts/19.txt"},
+{x:0.41,y:0.84,name:"",file:"posts/20.txt"},
+{x:0.53,y:0.84,name:"",file:"posts/21.txt"},
+{x:0.65,y:0.84,name:"",file:"posts/22.txt"},
+{x:0.77,y:0.84,name:"",file:"posts/23.txt"},
+{x:0.89,y:0.84,name:"",file:"posts/24.txt"},
+
+{x:0.05,y:0.96,name:"",file:"posts/25.txt"},
+{x:0.17,y:0.96,name:"",file:"posts/26.txt"},
+{x:0.29,y:0.96,name:"",file:"posts/27.txt"},
+{x:0.41,y:0.96,name:"",file:"posts/28.txt"},
+{x:0.53,y:0.96,name:"",file:"posts/29.txt"},
+{x:0.65,y:0.96,name:"",file:"posts/30.txt"},
+{x:0.77,y:0.96,name:"",file:"posts/31.txt"},
+{x:0.89,y:0.96,name:"",file:"posts/32.txt"},
+
+
+
+];
+const cv=document.getElementById('c'),ctx=cv.getContext('2d'),lab=document.getElementById('label');
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();onresize=rs;
+function draw(){
+ctx.fillStyle="#02040a";ctx.fillRect(0,0,cv.width,cv.height);
+for(const s of stars){
+ let X=s.x*cv.width,Y=s.y*cv.height;
+ ctx.beginPath();ctx.arc(X,Y,4+Math.sin(Date.now()/500+X)*1.5,0,7);
+ ctx.fillStyle="white";ctx.fill();
+}}
+setInterval(draw,30);
+cv.onmousemove=e=>{
+ let hit=null;
+ for(const s of stars){
+ let X=s.x*cv.width,Y=s.y*cv.height;
+ if(Math.hypot(e.clientX-X,e.clientY-Y)<10) hit=s;
+ }
+ if(hit){lab.style.display='block';lab.style.left=e.clientX+15+'px';lab.style.top=e.clientY+15+'px';lab.textContent='Manuscript '+hit.name;}
+ else lab.style.display='none';
+};
+cv.onclick=e=>{
+ for(const s of stars){
+ let X=s.x*cv.width,Y=s.y*cv.height;
+ if(Math.hypot(e.clientX-X,e.clientY-Y)<10){window.location=s.file;}
+ }
+};
+</script></body></html>
